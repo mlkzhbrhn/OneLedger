@@ -48,14 +48,12 @@ def request_loan(
         }
     )
 
-    db[username]["fiat"]["transactions"].append(
-        {
-            "id": len(db[username]["fiat"]["transactions"]) + 1,
-            "type": "loan disbursement",
-            "amount": amount,
-            "currency": currency,
-            "date": datetime.datetime.now().strftime("%Y-%m-%d"),
-        }
+    persistence.record_transaction(
+        db[username]["fiat"]["transactions"],
+        "loan disbursement",
+        amount,
+        "currency",
+        currency,
     )
 
     persistence.save_db(db)
@@ -81,14 +79,12 @@ def payback(username, loan_index):
 
     db[username]["fiat"]["balances"]["PKR"] -= payback_amount
 
-    db[username]["fiat"]["transactions"].append(
-        {
-            "id": len(db[username]["fiat"]["transactions"]) + 1,
-            "type": "loan repayment",
-            "amount": payback_amount,
-            "currency": "PKR",
-            "date": datetime.datetime.now().strftime("%Y-%m-%d"),
-        }
+    persistence.record_transaction(
+        db[username]["fiat"]["transactions"],
+        "loan repayment",
+        payback_amount,
+        "currency",
+        "PKR",
     )
     loans.pop(loan_index)
 
