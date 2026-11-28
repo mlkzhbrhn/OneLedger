@@ -7,6 +7,40 @@ import staking
 from ui_helpers import asset_card, go_back, screen_loader
 
 
+def add_crypto_screen(page, username):
+    db = persistence.load_db()
+    user = db[username]
+    walletaddress = user["wallet"]["address"]
+
+    wallet_address_text = ft.Text("Your Wallet Address:")
+    wallet_address = ft.Text(walletaddress)
+
+    return ft.Container(
+        ft.Column(
+            [
+                ft.Row(
+                    [wallet_address_text, wallet_address, ft.Button("Copy", action= ft.CopyToClipboard(walletaddress))],
+                    alignment=ft.MainAxisAlignment.CENTER,
+                ),
+                ft.Row(
+                    [
+                        ft.Button(
+                            "Back",
+                            on_click=lambda: go_back(
+                                page, username, content=crypto_screen
+                            ),
+                        )
+                    ],
+                    alignment=ft.MainAxisAlignment.CENTER,
+                ),
+            ],
+            alignment=ft.MainAxisAlignment.CENTER,
+            horizontal_alignment=ft.CrossAxisAlignment.CENTER,
+            expand=True,
+        ),
+        expand=True,
+    )
+
 def send_crypto_screen(page, username):
     recipient_field = ft.TextField(label="Recipient", width=150)
     asset_field = ft.Dropdown(
@@ -221,7 +255,9 @@ def crypto_screen(page, username):
                             [
                                 ft.Column(
                                     [
-                                        ft.Button("+", on_click=None),
+                                        ft.Button("+", on_click=lambda: screen_loader(
+                                            page, add_crypto_screen, username
+                                        )),
                                         ft.Text("Add"),
                                     ],
                                     horizontal_alignment=ft.CrossAxisAlignment.CENTER,
