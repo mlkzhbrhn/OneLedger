@@ -54,10 +54,10 @@ def execute_command(username, text):
             return crypto_transfers.send_crypto(username, recipient, unit, amount)
         return transfer.transfer_funds(username, recipient, amount, unit)
 
-    if action == "deposit" and unit:
+    if action == "deposit" and unit and unit in FIAT_CURRENCIES:
         return deposit.deposit(username, amount, unit)
 
-    if action == "withdraw" and unit:
+    if action == "withdraw" and unit and unit in FIAT_CURRENCIES:
         return withdrawal.withdrawal(username, amount, unit)
 
     if action == "stake" and unit in CRYPTO_ASSETS:
