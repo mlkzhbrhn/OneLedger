@@ -1,5 +1,5 @@
 # corpus of words that may be used in the context of the application
-words = "buy to sell transfer send deposit withdraw stake borrow lend pay back payback redeem points convert usdt usd pkr sol eth btc"
+words = "buy to sell transfer send deposit withdraw stake unstake save borrow lend pay back payback redeem points convert usdt usd pkr sol eth btc"
 
 
 # counter for all words in the corpus, which will be used to calculate the probability of a word
@@ -72,13 +72,21 @@ def edits2(word):
     return (e2 for e1 in edits1(word) for e2 in edits1(e1))
 
 
+# private helper function to check if a word is a number
+def _is_number(word):
+    try:
+        float(word)
+        return True
+    except ValueError:
+        return False
+
+
 # separating commands from text and correcting any misspelled words in the commands
 def command_parser(text):
     words = text.lower().split()
     commands = []
-    for i in range(len(words)):
-        word = words[i]
-        if word == "to" or word.startswith("@") or word.isdigit():
+    for word in words:
+        if word == "to" or word.startswith("@") or _is_number(word):
             commands.append(word)
         else:
             commands.append(correction(word))
