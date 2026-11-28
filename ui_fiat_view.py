@@ -108,8 +108,10 @@ def withdrawal_screen(page, username):
 
         if not amount:
             status_message.value = "Please enter amount"
+            return
         elif not currency:
             status_message.value = "Please select currency"
+            return
 
         result = withdrawal.withdrawal(username, amount, currency)
         if not result:
@@ -173,8 +175,10 @@ def deposit_screen(page, username):
 
         if not amount:
             status_message.value = "Please enter amount"
+            return
         elif not currency:
             status_message.value = "Please select currency"
+            return
 
         result = deposit.deposit(username, amount, currency)
         if not result:
