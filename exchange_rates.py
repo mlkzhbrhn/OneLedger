@@ -16,7 +16,7 @@ def get_crypto_exchange_rates():
             "SOL": response.get("solana", {}).get("usd", 0),
         }
     except Exception:
-        return None
+        return {}
 
 
 def get_fiat_exchange_rates(base_currency):
@@ -29,4 +29,4 @@ def get_fiat_exchange_rates(base_currency):
         ).json()
         return response.get("conversion_rates")
     except Exception:
-        return None
+        return {}
