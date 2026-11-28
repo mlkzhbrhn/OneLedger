@@ -27,6 +27,6 @@ def get_fiat_exchange_rates(base_currency):
             f"https://v6.exchangerate-api.com/v6/{EXCHANGE_RATE_API_KEY}/latest/{base_currency}",
             timeout=10,
         ).json()
-        return response.get("conversion_rates")
+        return response.get("conversion_rates") or {}
     except Exception:
         return {}
