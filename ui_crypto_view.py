@@ -19,7 +19,11 @@ def add_crypto_screen(page, username):
         ft.Column(
             [
                 ft.Row(
-                    [wallet_address_text, wallet_address, ft.Button("Copy", action= ft.CopyToClipboard(walletaddress))],
+                    [
+                        wallet_address_text,
+                        wallet_address,
+                        ft.Button("Copy", action=ft.CopyToClipboard(walletaddress)),
+                    ],
                     alignment=ft.MainAxisAlignment.CENTER,
                 ),
                 ft.Row(
@@ -40,6 +44,7 @@ def add_crypto_screen(page, username):
         ),
         expand=True,
     )
+
 
 def send_crypto_screen(page, username):
     recipient_field = ft.TextField(label="Recipient", width=150)
@@ -256,9 +261,12 @@ def crypto_screen(page, username):
                             [
                                 ft.Column(
                                     [
-                                        ft.IconButton(ft.Icons.ADD, on_click=lambda: screen_loader(
-                                            page, add_crypto_screen, username
-                                        )),
+                                        ft.IconButton(
+                                            ft.Icons.ADD,
+                                            on_click=lambda: screen_loader(
+                                                page, add_crypto_screen, username
+                                            ),
+                                        ),
                                         ft.Text("Add"),
                                     ],
                                     horizontal_alignment=ft.CrossAxisAlignment.CENTER,
@@ -279,7 +287,9 @@ def crypto_screen(page, username):
                                     [
                                         ft.IconButton(
                                             ft.Icons.ATTACH_MONEY,
-                                            on_click=lambda: screen_loader(page, stake_screen, username),
+                                            on_click=lambda: screen_loader(
+                                                page, stake_screen, username
+                                            ),
                                         ),
                                         ft.Text("Stake"),
                                     ],
@@ -297,12 +307,16 @@ def crypto_screen(page, username):
                         ft.Text("Transactions"),
                         ft.Column(
                             [
-                                *(
-                                    ft.Text(
-                                        f"{crypto_txs[i]['type']} {crypto_txs[i]['amount']} {crypto_txs[i]['asset']} on {crypto_txs[i]['date']}",
+                                ft.Card(
+                                    ft.Container(
+                                        ft.Text(
+                                            f"{crypto_txs[i]['type']} {crypto_txs[i]['amount']} {crypto_txs[i]['asset']} on {crypto_txs[i]['date']}",
+                                        ),
+                                        padding=ft.Padding.all(10),
+                                        bgcolor=ft.Colors.GREY_900,
                                     )
-                                    for i in range(len(crypto_txs) - 1, -1, -1)
                                 )
+                                for i in range(len(crypto_txs) - 1, -1, -1)
                             ],
                             scroll=ft.ScrollMode.AUTO,
                             expand=True,

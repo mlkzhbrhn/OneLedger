@@ -452,12 +452,16 @@ def dashboard(page, username):
                         ft.Text("Transactions"),
                         ft.Column(
                             [
-                                *(
-                                    ft.Text(
-                                        f"{fiat_txs[i]['type']} {fiat_txs[i]['amount']} {fiat_txs[i]['currency']} on {fiat_txs[i]['date']}",
+                                ft.Card(
+                                    ft.Container(
+                                        ft.Text(
+                                            f"{fiat_txs[i]['type']} {fiat_txs[i]['amount']} {fiat_txs[i]['currency']} on {fiat_txs[i]['date']}",
+                                        ),
+                                        padding=ft.Padding.all(10),
+                                        bgcolor=ft.Colors.GREY_900,
                                     )
-                                    for i in range(len(fiat_txs) - 1, -1, -1)
                                 )
+                                for i in range(len(fiat_txs) - 1, -1, -1)
                             ],
                             scroll=ft.ScrollMode.AUTO,
                             expand=True,
