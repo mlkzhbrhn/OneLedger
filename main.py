@@ -28,7 +28,7 @@ def authentication(page):
             else:
                 status_message.value = ""
                 page.clean()
-                page.add(dashboard(page, username))
+                page.add(app_shell(page, username))
 
     def handle_register():
         username = username_field.value
@@ -113,7 +113,7 @@ def main(page: ft.Page):
         center_title=True,
     )
 
-    page.add(app_shell(page, "jeff"))
+    page.add(authentication(page))
 
 
 if __name__ == "__main__":
