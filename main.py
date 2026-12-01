@@ -89,17 +89,38 @@ def app_shell(page, username, content=dashboard):
     def switch_view(view_fn):
         content_area.content = view_fn(page, username)
 
+    def handle_logout():
+        page.clean()
+        page.add(authentication(page))
+
     sidebar = ft.Container(
         width=160,
         padding=12,
         content=ft.Column(
             [
-                ft.Button("Dashboard", on_click=lambda: switch_view(dashboard)),
-                ft.Button("Crypto", on_click=lambda: switch_view(crypto_screen)),
-                ft.Button("Loans", on_click=lambda: switch_view(loans_screen)),
-                ft.Button("Earn", on_click=lambda: switch_view(earn_screen)),
+                ft.Container(
+                    content=ft.Column(
+                        [
+                            ft.Button(
+                                "Dashboard", on_click=lambda: switch_view(dashboard)
+                            ),
+                            ft.Button(
+                                "Crypto", on_click=lambda: switch_view(crypto_screen)
+                            ),
+                            ft.Button(
+                                "Loans", on_click=lambda: switch_view(loans_screen)
+                            ),
+                            ft.Button(
+                                "Earn", on_click=lambda: switch_view(earn_screen)
+                            ),
+                        ]
+                    )
+                ),
+                ft.Container(
+                    content=ft.Button("Logout", on_click=lambda: handle_logout())
+                ),
             ],
-            spacing=10,
+            alignment=ft.MainAxisAlignment.SPACE_BETWEEN,
         ),
     )
 
