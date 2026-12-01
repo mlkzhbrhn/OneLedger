@@ -117,7 +117,16 @@ def app_shell(page, username, content=dashboard):
                     )
                 ),
                 ft.Container(
-                    content=ft.Button("Logout", on_click=lambda: handle_logout())
+                    content=ft.Column(
+                        [
+                            ft.Text(
+                                f"Logged in as: {username}",
+                                size=12,
+                                color=ft.Colors.GREY,
+                            ),
+                            ft.Button("Logout", on_click=lambda: handle_logout()),
+                        ]
+                    ),
                 ),
             ],
             alignment=ft.MainAxisAlignment.SPACE_BETWEEN,
