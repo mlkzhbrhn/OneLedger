@@ -209,9 +209,10 @@ def crypto_screen(page, username):
 
         result = command_executor.execute_command(username, command)
         if not result:
-            status_message.value = "Transfer failed."
+            status_message.value = "Command failed."
         else:
-            status_message.value = "Transfer successful."
+            status_message.value = "Command successful."
+            go_back(page, username, content=crypto_screen, toast="Command successful.")
 
     command_field = ft.TextField(
         hint_text="try: send 0.5 BTC to @john", width=300, on_submit=handle_command

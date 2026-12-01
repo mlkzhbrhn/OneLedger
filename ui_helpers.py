@@ -20,15 +20,27 @@ def asset_card(name, balance, flag_url):
     )
 
 
-def go_back(page, username, content=None):
+def go_back(page, username, content=None, toast=None):
     from main import app_shell
 
     page.clean()
     page.add(
         app_shell(page, username, content) if content else app_shell(page, username)
     )
+    if toast:
+        show_success_toast(page, toast)
 
 
 def screen_loader(page, screen_function, username):
     page.clean()
     page.add(screen_function(page, username))
+
+
+def show_success_toast(page, message):
+    snackbar = ft.SnackBar(
+        ft.Text(message),
+        bgcolor=ft.Colors.GREEN,
+        duration=3000,
+    )
+
+    page.show_dialog(snackbar)
