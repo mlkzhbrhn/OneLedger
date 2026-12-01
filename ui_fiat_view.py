@@ -394,8 +394,8 @@ def dashboard(page, username):
                             [
                                 ft.Column(
                                     [
-                                        ft.Button(
-                                            "+",
+                                        ft.IconButton(
+                                            ft.Icons.ADD,
                                             on_click=lambda: screen_loader(
                                                 page, deposit_screen, username
                                             ),
@@ -406,8 +406,8 @@ def dashboard(page, username):
                                 ),
                                 ft.Column(
                                     [
-                                        ft.Button(
-                                            "-",
+                                        ft.IconButton(
+                                            ft.Icons.REMOVE,
                                             on_click=lambda: screen_loader(
                                                 page, withdrawal_screen, username
                                             ),
@@ -418,8 +418,8 @@ def dashboard(page, username):
                                 ),
                                 ft.Column(
                                     [
-                                        ft.Button(
-                                            "->",
+                                        ft.IconButton(
+                                            ft.Icons.ARROW_FORWARD,
                                             on_click=lambda: screen_loader(
                                                 page, transfer_screen, username
                                             ),
@@ -430,8 +430,8 @@ def dashboard(page, username):
                                 ),
                                 ft.Column(
                                     [
-                                        ft.Button(
-                                            "x",
+                                        ft.IconButton(
+                                            ft.Icons.SWAP_HORIZ,
                                             on_click=lambda: screen_loader(
                                                 page, convert_screen, username
                                             ),

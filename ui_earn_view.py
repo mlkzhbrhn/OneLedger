@@ -245,8 +245,8 @@ def earn_screen(page, username):
                             [
                                 ft.Column(
                                     [
-                                        ft.Button(
-                                            "+",
+                                        ft.IconButton(
+                                            ft.Icons.ADD,
                                             on_click=lambda: screen_loader(
                                                 page,
                                                 lambda p, u: staking_action_screen(
@@ -261,8 +261,8 @@ def earn_screen(page, username):
                                 ),
                                 ft.Column(
                                     [
-                                        ft.Button(
-                                            "-",
+                                        ft.IconButton(
+                                            ft.Icons.REMOVE,
                                             on_click=lambda: screen_loader(
                                                 page,
                                                 lambda p, u: staking_action_screen(
@@ -309,8 +309,8 @@ def earn_screen(page, username):
                             [
                                 ft.Column(
                                     [
-                                        ft.Button(
-                                            "+",
+                                        ft.IconButton(
+                                            ft.Icons.ADD,
                                             on_click=lambda: screen_loader(
                                                 page,
                                                 lambda page, username: (
@@ -327,8 +327,8 @@ def earn_screen(page, username):
                                 ),
                                 ft.Column(
                                     [
-                                        ft.Button(
-                                            "-",
+                                        ft.IconButton(
+                                            ft.Icons.REMOVE,
                                             on_click=lambda: screen_loader(
                                                 page,
                                                 lambda page, username: (

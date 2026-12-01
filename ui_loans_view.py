@@ -148,8 +148,8 @@ def loans_screen(page, username):
                         ),
                         ft.Column(
                             [
-                                ft.Button(
-                                    "+",
+                                ft.IconButton(
+                                    ft.Icons.ADD,
                                     on_click=lambda: screen_loader(
                                         page, request_loan_screen, username
                                     ),

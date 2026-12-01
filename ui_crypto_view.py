@@ -256,7 +256,7 @@ def crypto_screen(page, username):
                             [
                                 ft.Column(
                                     [
-                                        ft.Button("+", on_click=lambda: screen_loader(
+                                        ft.IconButton(ft.Icons.ADD, on_click=lambda: screen_loader(
                                             page, add_crypto_screen, username
                                         )),
                                         ft.Text("Add"),
@@ -265,8 +265,8 @@ def crypto_screen(page, username):
                                 ),
                                 ft.Column(
                                     [
-                                        ft.Button(
-                                            "->",
+                                        ft.IconButton(
+                                            ft.Icons.ARROW_FORWARD,
                                             on_click=lambda: screen_loader(
                                                 page, send_crypto_screen, username
                                             ),
@@ -277,7 +277,10 @@ def crypto_screen(page, username):
                                 ),
                                 ft.Column(
                                     [
-                                        ft.Button("x", on_click=lambda: screen_loader(page, stake_screen, username)),
+                                        ft.IconButton(
+                                            ft.Icons.ATTACH_MONEY,
+                                            on_click=lambda: screen_loader(page, stake_screen, username),
+                                        ),
                                         ft.Text("Stake"),
                                     ],
                                     horizontal_alignment=ft.CrossAxisAlignment.CENTER,
