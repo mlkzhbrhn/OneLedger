@@ -61,4 +61,3 @@ def withdraw_from_savings(username, amount, currency):
     )
     persistence.save_db(db)
     return True
-

@@ -1,8 +1,6 @@
-# staking feature for crypto wallets
 import persistence
 
 
-# staking yield calculator using recursion (compound interest formula)
 def calculate_staking_yield(principal, rate, days):
     if days <= 0:
         return principal

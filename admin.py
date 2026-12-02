@@ -1,7 +1,6 @@
 import persistence
 
 
-# get liquidity for entire system
 def get_liquidity():
     db = persistence.load_db()
 
@@ -30,10 +29,9 @@ def get_liquidity():
     }
 
 
-# get transaction history for entire system
 def get_transaction_history():
     db = persistence.load_db()
-    transaction_history = []  # merged based on date
+    transaction_history = []
 
     for username, data in db.items():
         fiat_transactions = data["fiat"].get("transactions", [])
@@ -46,7 +44,7 @@ def get_transaction_history():
                     "username": username,
                     "currency": transaction.get("currency", ""),
                 }
-            )  # unpack transaction dict and add username
+            )
         for transaction in crypto_transactions:
             transaction_history.append(
                 {
@@ -54,11 +52,9 @@ def get_transaction_history():
                     "username": username,
                     "currency": transaction.get("asset", ""),
                 }
-            )  # normalize currency field for fiat and crypto transactions
+            )
 
-    return sorted(
-        transaction_history, key=lambda x: x["date"], reverse=True
-    )  # sort by date, most recent first
+    return sorted(transaction_history, key=lambda x: x["date"], reverse=True)
 
 
 def get_user_data(username=None):
@@ -70,7 +66,7 @@ def get_user_data(username=None):
         if username in db:
             return sanitise_user_data({username: db[username]})
         else:
-            return {}  # user not found
+            return {}
 
 
 def sanitise_user_data(user_data):

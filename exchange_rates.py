@@ -9,7 +9,6 @@ def get_crypto_exchange_rates():
             "https://api.coingecko.com/api/v3/simple/price?ids=bitcoin,ethereum,solana&vs_currencies=usd",
             timeout=10,
         ).json()
-        # print(response)
         return {
             "BTC": response.get("bitcoin", {}).get("usd", 0),
             "ETH": response.get("ethereum", {}).get("usd", 0),
